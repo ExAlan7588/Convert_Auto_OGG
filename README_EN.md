@@ -17,6 +17,8 @@ A Windows batch script that converts audio files to Ogg Vorbis for osu! beatmaps
 
 ## Why 206k as the cap?
 
+According to the osu! [Ranking Criteria (RC)](https://osu.ppy.sh/wiki/en/Ranking_criteria), files must have "an average bit rate no greater than 192 kbps for MP3 files, or 208 kbps for Ogg Vorbis files."
+
 libvorbis `-b:a 208k` is only a **nominal** VBR average target; actual file bitrates can overshoot significantly (tested at 219–223kbps for 48kHz music).
 
 The script uses `-b:a 206k -maxrate 206k` to cap the audio stream. With Ogg container overhead, the actual file average lands around **207.3 kbps**, safely below 208kbps, with automatic retries if it still exceeds the limit.

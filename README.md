@@ -17,6 +17,8 @@ Windows 批次檔，將音檔轉成 osu! 用的 Ogg Vorbis，並確保**實際�
 
 ## 為什麼用 206k 當上限？
 
+根據 osu! [Ranking Criteria (RC)](https://osu.ppy.sh/wiki/zh/Ranking_criteria#%E8%A7%84%E5%AE%9A.3) 規定：「對於 MP3 文件，平均比特率不得高於 192 kbps；對於 Ogg Vorbis 文件，則不得高於 208 kbps。」
+
 libvorbis 的 `-b:a 208k` 只是 VBR 的**名目**平均目標，實際檔案平均可能明顯超標（實測 48kHz 音樂可到 219～223kbps）。
 
 腳本改用 `-b:a 206k -maxrate 206k` 強制限制音訊串流，加上 Ogg 容器開銷後，實際檔案平均約 **207.3 kbps**，穩定低於 208kbps；若仍超標會再自動往下調整。
