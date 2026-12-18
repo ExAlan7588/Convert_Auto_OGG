@@ -15,7 +15,7 @@ A Windows batch script that converts audio files to Ogg Vorbis for osu! beatmaps
 - 編碼後會用「檔案大小 ÷ 長度」驗證實際平均位元率；超過 208kbps 會自動降低目標重編（最多 3 次）
 - 低於 208kbps 的分支若因 `-q:a 6` 輸出超過 208kbps，也會自動改用上限模式重編
 - 支援一次拖曳多個檔案
-- 只需要 `ffmpeg.exe`，不需要 `ffprobe.exe`
+- 需要 `ffmpeg.exe`
 
 ### 為什麼用 206k 當上限？
 
@@ -69,7 +69,7 @@ FLAC、WAV、MP3、AAC、M4A、AIFF、APE 等 FFmpeg 可讀取的格式。
 - After encoding, the real average file bitrate (`file size ÷ duration`) is verified; if it exceeds 208kbps, the encoder re-encodes with a lower target (up to 3 attempts)
 - If the `-q:a 6` branch exceeds 208kbps, it automatically falls back to capped mode
 - Supports dragging and dropping multiple files at once
-- Requires only `ffmpeg.exe`; `ffprobe.exe` is not needed
+- Requires `ffmpeg.exe`
 
 ### Why 206k as the cap?
 
