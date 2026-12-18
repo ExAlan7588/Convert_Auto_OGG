@@ -13,7 +13,7 @@ A Windows batch script that converts audio files to Ogg Vorbis for osu! beatmaps
 - After encoding, the real average file bitrate (`file size ÷ duration`) is verified; if it exceeds 208kbps, the encoder re-encodes with a lower target (up to 3 attempts)
 - If the `-q:a 6` branch exceeds 208kbps, it automatically falls back to capped mode
 - Supports dragging and dropping multiple files at once
-- Requires only `ffmpeg.exe`; `ffprobe.exe` is not needed
+- Requires `ffmpeg.exe`
 
 ## Why 206k as the cap?
 
